@@ -5,7 +5,7 @@ on:
     paths: ['ios/**', '.github/workflows/ios.yml']
   workflow_dispatch:
 permissions:
-  contents: read
+  contents: write
 jobs:
   ipa:
     runs-on: macos-15
@@ -17,3 +17,12 @@ jobs:
           name: Arco-do-Vale-1.0.0-IPA
           path: build/Arco-do-Vale-1.0.0.ipa
           if-no-files-found: error
+      - name: Publish IPA download
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag=v1.0.0
+          if ! gh release view "$tag" >/dev/null 2>&1; then
+            gh release create "$tag" --target "$GITHUB_SHA" --title 'Arco do Vale 1.0.0' --notes 'IPA ARM64. Assine a IPA para o seu aparelho antes de instalar.'
+          fi
+          gh release upload "$tag" build/Arco-do-Vale-1.0.0.ipa --clobber

@@ -10,7 +10,7 @@ cp index.html style.css game.js sw.js site.webmanifest version.json icon-192.png
 sdk="$(xcrun --sdk iphoneos --show-sdk-path)"
 xcrun --sdk iphoneos swiftc -parse-as-library -O -target arm64-apple-ios15.0 -sdk "$sdk" ios/App.swift -o "$app/ArcoDoVale"
 codesign --force --sign - --timestamp=none "$app"
-xcrun lipo -verify_arch arm64 "$app/ArcoDoVale"
+xcrun lipo "$app/ArcoDoVale" -verify_arch arm64
 codesign --verify --strict "$app"
 (cd build && zip -q -r Arco-do-Vale-1.0.0.ipa Payload)
 unzip -t build/Arco-do-Vale-1.0.0.ipa
