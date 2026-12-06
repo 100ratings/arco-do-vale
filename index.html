@@ -1,0 +1,61 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<meta name="theme-color" content="#111f27">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<link rel="manifest" href="./site.webmanifest">
+<link rel="apple-touch-icon" href="./icon-192.png">
+<link rel="icon" href="./icon-192.png">
+<link rel="stylesheet" href="./style.css?v=1.0.0">
+<title>Arco do Vale</title>
+<script src="./game.js?v=1.0.0" defer></script>
+</head>
+<body>
+<main>
+  <header>
+    <div class="brand"><span class="seal" aria-hidden="true">◈</span><span>ARCO DO VALE</span></div>
+    <button id="settings" class="plain" aria-label="Configurações">⚙</button>
+  </header>
+  <section class="arena" aria-label="Campo de tiro">
+    <canvas id="field" aria-label="Campo de tiro com alvos ilustrados"></canvas>
+    <div class="hud">
+      <div><small id="stage-number"></small><strong id="stage-name"></strong></div>
+      <div class="counter"><small>FLECHAS</small><strong id="arrows"></strong></div>
+      <div class="counter"><small>ALVOS</small><strong id="targets"></strong></div>
+    </div>
+    <div class="hint" id="hint"></div>
+    <div class="overlay" id="overlay">
+      <div class="splash">
+        <div class="crest" aria-hidden="true">◈</div>
+        <h1 id="overlay-title">Arco do Vale</h1>
+        <p id="overlay-text">Segure, mire e solte. Atravesse o vale acertando todos os alvos</p>
+        <button id="primary" class="gold">Jogar <span aria-hidden="true">→</span></button>
+      </div>
+    </div>
+  </section>
+  <footer>
+    <nav id="stages" aria-label="Fases"></nav>
+    <div class="actions">
+      <button id="shot" class="plain" aria-label="Disparar com teclado">Atirar</button>
+      <button id="retry" class="plain">Reiniciar</button>
+    </div>
+  </footer>
+</main>
+<dialog id="options">
+  <h2>Configurações</h2>
+  <label><input id="audio" type="checkbox"> Som do jogo</label>
+  <div class="motion-controls"><button id="motion" class="plain">Ativar mira por movimento</button> <button id="recenter" class="plain" hidden>Recentrar</button></div>
+  <p id="motion-status" role="status"></p>
+  <p id="version-status" role="status"></p>
+  <div class="dialog-actions">
+    <button id="check" class="plain">Verificar</button>
+    <button id="update" class="gold" hidden>Atualizar</button>
+    <button id="close" class="plain">Fechar</button>
+  </div>
+</dialog>
+<div id="announcement" class="sr-only" role="status"></div>
+</body>
+</html>
